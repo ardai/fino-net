@@ -66,3 +66,25 @@ Sample executions from the dataset:
         <td><img src="https://raw.githubusercontent.com/ardai/fino-net/main/assets/push_f.gif" width="112" height="112"/></td>
     </tr>
 </table>
+
+## Quickstart
+
+### Environment
+
+Python 3.8 Env:
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cd src && jupyter lab
+```
+
+### Data layout
+
+The notebook reads three directories, set in `param_dict` (`img_path`, `depth_path`, `audio_path`):
+```
+imgs_awb/<action>/annotation.txt            # columns: name,label,start
+imgs_awb/<action>/<bag>/<frame>.png         # RGB frame
+imgs_awb/<action>/<bag>/<frame>.txt         # timestamp of the frame
+depth_imgs/<action>/<bag>/<frame>.tiff      # depth frame, same name as the RGB frame
+audio/<action>/<bag>.wav
+```
